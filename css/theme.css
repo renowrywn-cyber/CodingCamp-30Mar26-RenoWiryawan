@@ -1,0 +1,94 @@
+/* ============================================================
+   theme.css — Variabel warna dan styling tombol tema
+   Mendefinisikan CSS Custom Properties untuk light mode (default)
+   dan dark mode, serta styling tombol toggle di pojok kanan atas.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   Variabel warna untuk Light Mode (default)
+   Digunakan saat tidak ada atribut data-theme="dark" pada <html>
+   ------------------------------------------------------------ */
+:root {
+  --warna-latar: #f5f5f5;         /* Latar belakang halaman */
+  --warna-teks: #1a1a1a;          /* Warna teks utama */
+  --warna-kartu: #ffffff;         /* Latar belakang section/kartu */
+  --warna-border: #e5e7eb;        /* Warna garis border */
+  --warna-aksen: #2563eb;         /* Warna aksen dan tombol */
+  --warna-teks-redup: #666666;    /* Teks sekunder/meta */
+  --warna-input-bg: #ffffff;      /* Latar belakang input form */
+  --warna-input-border: #cccccc;  /* Border input form */
+}
+
+/* ------------------------------------------------------------
+   Override variabel warna untuk Dark Mode
+   Aktif saat elemen <html> memiliki atribut data-theme="dark"
+   ------------------------------------------------------------ */
+[data-theme="dark"] {
+  --warna-latar: #0f172a;         /* Latar belakang halaman (gelap) */
+  --warna-teks: #e2e8f0;          /* Warna teks utama (terang) */
+  --warna-kartu: #1e293b;         /* Latar belakang section/kartu (gelap) */
+  --warna-border: #334155;        /* Warna garis border (gelap) */
+  --warna-aksen: #60a5fa;         /* Warna aksen dan tombol (biru terang) */
+  --warna-teks-redup: #94a3b8;    /* Teks sekunder/meta (abu-abu terang) */
+  --warna-input-bg: #1e293b;      /* Latar belakang input form (gelap) */
+  --warna-input-border: #475569;  /* Border input form (gelap) */
+}
+
+/* ------------------------------------------------------------
+   Transisi warna halus untuk semua elemen
+   Berlangsung 300ms dengan fungsi ease saat mode berganti
+   ------------------------------------------------------------ */
+* {
+  transition: color 300ms ease, background-color 300ms ease, border-color 300ms ease;
+}
+
+/* ------------------------------------------------------------
+   Styling tombol toggle tema (.tombol-tema)
+   Diposisikan di pojok kanan atas halaman, ukuran minimal 44×44px
+   sesuai panduan aksesibilitas WCAG 2.1
+   ------------------------------------------------------------ */
+.tombol-tema {
+  /* Posisi tetap di pojok kanan atas */
+  position: fixed;
+  top: 1rem;
+  right: 1rem;
+  z-index: 1000;
+
+  /* Ukuran minimal 44×44px untuk area klik yang aksesibel */
+  min-width: 44px;
+  min-height: 44px;
+  width: 44px;
+  height: 44px;
+
+  /* Tampilan tombol */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  line-height: 1;
+
+  /* Gaya visual */
+  background-color: var(--warna-kartu);
+  color: var(--warna-teks);
+  border: 2px solid var(--warna-border);
+  border-radius: 50%;
+  cursor: pointer;
+
+  /* Hapus gaya default browser */
+  padding: 0;
+  appearance: none;
+}
+
+/* ------------------------------------------------------------
+   Focus ring untuk aksesibilitas keyboard
+   Ditampilkan saat tombol mendapat fokus via keyboard (bukan klik)
+   ------------------------------------------------------------ */
+.tombol-tema:focus-visible {
+  outline: 3px solid var(--warna-aksen);
+  outline-offset: 3px;
+}
+
+/* Hapus outline default agar tidak muncul saat diklik dengan mouse */
+.tombol-tema:focus:not(:focus-visible) {
+  outline: none;
+}
